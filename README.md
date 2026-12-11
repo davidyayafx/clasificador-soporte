@@ -171,50 +171,17 @@ variable de entorno con el modo (`IA_MODO=vivo`) y otra con la clave del servici
 escribir secretos en el repositorio. Solo se reemplazaría el bloque de reglas por la llamada
 al modelo, conservando `validar()`.
 
-### Qué preparé yo y qué viene de un chat
-
-| Origen | Pieza |
-|---|---|
-| Datos del reto | Los 6 tickets de `tickets.json` (T01 a T06). |
-| Preparado por mí para probar | El ticket `ROM01` del test de fallo, el diccionario `respuesta_mala` del test de respuesta inválida y las palabras clave del clasificador. |
-| Respuesta real de un chat de IA | 
-
-```text
-Ticket ficticio: 
-ID: F01
-
-Texto: "El cliente pide cambiar el correo donde llegan sus facturas, pero su cuenta sigue activa y puede seguir operando."
-
-Prompt que le envié al chat:
-Clasifica este ticket de soporte en un JSON con las claves: categoria ("acceso", "facturacion", "falla_tecnica", "otro"), prioridad ("alta" solo si la operación está detenida y sin alternativa; si no, "normal"), revision (booleano true/false) y motivo (texto breve basado en el mensaje).
-Ticket: "El cliente pide cambiar el correo donde llegan sus facturas, pero su cuenta sigue activa y puede seguir operando."
-
-Respuesta del chat:
-{
-  "categoria": "facturacion",
-  "prioridad": "normal",
-  "revision": false,
-  "motivo": "Solicita cambiar el correo de envío de facturas y la operación continúa normal."
-}
-
-Qué conservé / ajusté / descarté:
-Conservé: la categoría facturacion, la prioridad normal y revision: false, porque habla de facturas y la operación no está detenida.
-Ajusté: el texto del motivo para que sea corto y coincida con el estilo del resto de mi programa.
-Descarté: depender directamente del JSON del chat sin pasar por validar(), ya que en mi código toda salida pasa por validar() para garantizar tipos y reglas.
-
-Cómo lo verifiqué:
-Revisé que las claves y tipos coincidieran con las reglas del reto (categoria válida, prioridad válida, revision booleana y motivo con texto) y confirmé que al pasar un diccionario con ese formato por validar() en solucion.py se acepta correctamente.
-```
+El detalle de los datos y de los intercambios con IA está en registro-ia.md.
 
 ## Registro de IA
 
-El detalle de tres intercambios reales de esta conversación (qué pedí, qué propuso la IA, qué
+El detalle de cuatro intercambios reales de esta conversación (qué pedí, qué propuso la IA, qué
 conservé, qué ajusté o descarté y cómo lo verifiqué) está en
 [`registro-ia.md`](registro-ia.md).
 
-En resumen: la IA ayudó a planear la capa web, a implementar la página del lote y a escribir
-las pruebas. Las propuestas se revisaron ejecutando el código: las 16 pruebas pasan y la app
-desplegada responde en la URL pública.
+En resumen: la IA ayudó a planear la capa web, a implementar la página del lote, a escribir
+las pruebas y a clasificar un ticket ficticio. Las propuestas se revisaron ejecutando el
+código: las 16 pruebas pasan y la app desplegada responde en la URL pública.
 
 ## Decisión técnica
 
