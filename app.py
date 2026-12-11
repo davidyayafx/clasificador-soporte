@@ -52,14 +52,17 @@ def lote():
             elif len(tickets) == 0:
                 error = "La lista está vacía: agrega al menos un ticket."
             else:
+                todos_validos = True
                 for posicion, ticket in enumerate(tickets, start=1):
                     if not isinstance(ticket, dict) or "texto" not in ticket:
                         error = (
                             "El ticket " + str(posicion) + " no es un objeto con la llave "
                             "«texto». Se rechaza todo el lote."
                         )
+                        todos_validos = False
                         break
-                else:
+
+                if todos_validos:
                     resultados = [clasificar_ticket(ticket) for ticket in tickets]
 
     return render_template(

@@ -41,7 +41,7 @@
       <form method="post" action="/lote">
         <label for="lote">Lista de tickets en JSON</label>
         <textarea id="lote" name="lote" placeholder='[{"id": "T01", "texto": "No puedo iniciar sesión."}]'>{{ texto_json }}</textarea>
-        <span class="ayuda">Debe ser una lista de objetos con id y texto. Si un objeto no tiene "texto", se rechaza todo el lote.</span>
+        <span class="ayuda">Debe ser una lista de objetos con la llave «texto». El id es opcional: si falta, se usa SIN_ID. Si un objeto no tiene «texto», se rechaza todo el lote.</span>
 
         <button type="submit">Clasificar lote</button>
       </form>
