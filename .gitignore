@@ -8,6 +8,9 @@ venv/
 .env
 .env.*
 
+# Documentos locales (no se suben al repositorio)
+doc prueva/
+
 # Sistema
 Thumbs.db
 .DS_Store

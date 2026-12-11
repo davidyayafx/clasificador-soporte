@@ -15,6 +15,7 @@ en el mismo orden.
 | `test_app.py` | Pruebas de las páginas con el cliente de Flask. |
 | `requirements.txt` | Dependencias que instala Render (Flask y gunicorn). |
 | `Procfile` | Línea de arranque que usa Render. |
+| `.python-version` | Versión de Python que debe usar Render. |
 | `tickets.json` | Entrada de ejemplo (6 tickets). |
 | `salida.json` | Salida que genera el programa. |
 | `README.md` | Este documento. |
@@ -71,26 +72,34 @@ Ejemplo de un registro de la salida:
 Para probar mensajes nuevos basta con editar `tickets.json` y volver a ejecutar; la lógica es
 la misma para cualquier lista con `id` y `texto`.
 
+## Cómo ejecutar la web
+
+```
+pip install -r requirements.txt
+python app.py
+```
+
+Después, abrir en el navegador:
+
+- http://127.0.0.1:5000 para clasificar un ticket individual.
+- http://127.0.0.1:5000/lote para pegar una lista de tickets.
+
+Para detenerla, `Ctrl+C` en la terminal.
+
 ## Pruebas
 
 ```
-python -m unittest -v test_solucion.py
+python -m unittest discover -v
 ```
 
-Salida esperada:
+Son 16 pruebas: 8 de `test_solucion.py` y 8 de `test_app.py`. `discover` busca en la carpeta
+los archivos que empiezan por `test_` y corre los dos.
+
+Salida esperada (resumen):
 
 ```
-test_ambigua_queda_en_revision (test_solucion.TestClasificador.test_ambigua_queda_en_revision) ... ok
-test_clara_prioridad_alta (test_solucion.TestClasificador.test_clara_prioridad_alta) ... ok
-test_clara_prioridad_normal (test_solucion.TestClasificador.test_clara_prioridad_normal) ... ok
-test_fallo_del_clasificador_no_pierde_el_lote (test_solucion.TestClasificador.test_fallo_del_clasificador_no_pierde_el_lote) ... ok
-test_respuesta_invalida_se_rechaza (test_solucion.TestClasificador.test_respuesta_invalida_se_rechaza) ... ok
-test_respuesta_valida_pasa_el_filtro (test_solucion.TestClasificador.test_respuesta_valida_pasa_el_filtro) ... ok
-test_texto_cadena_vacia (test_solucion.TestClasificador.test_texto_cadena_vacia) ... ok
-test_texto_vacio_no_llega_al_clasificador (test_solucion.TestClasificador.test_texto_vacio_no_llega_al_clasificador) ... ok
-
 ----------------------------------------------------------------------
-Ran 8 tests in 0.002s
+Ran 16 tests in 0.026s
 
 OK
 ```
@@ -110,12 +119,15 @@ un `AssertionError` con lo esperado y lo obtenido. Después se devuelve el cambi
 
 ## Cómo desplegar en Render
 
-El proyecto ya tiene lo necesario para desplegarse: `requirements.txt` con las dependencias y
-`Procfile` con la orden de arranque. El despliegue se hace desde la página de Render; no hay
-que subir archivos a mano ni tocar este computador.
+El proyecto ya tiene lo necesario para desplegarse: `requirements.txt` con las dependencias,
+`Procfile` con la orden de arranque y `.python-version` con la versión de Python. El despliegue
+se hace desde la página de Render; no hay que subir archivos a mano ni tocar este computador.
 
-Antes de desplegar, la app se puede probar en local con `pip install -r requirements.txt` y
-`python app.py` (gunicorn no funciona en Windows; en Render sí, porque el servidor es Linux).
+El archivo `.python-version` fija Python 3.12.10, la versión con la que se probó. Render lo lee
+solo y no hay que configurarlo en el panel; si no existiera, un servicio nuevo usaría 3.14.10.
+
+Antes de desplegar, la app se puede probar en local siguiendo la sección «Cómo ejecutar la web»
+(gunicorn no funciona en Windows; en Render sí, porque el servidor es Linux).
 
 1. **Crear cuenta.** Entra a https://render.com y regístrate con tu cuenta de GitHub. No hace
    falta tarjeta para el plan gratis.
