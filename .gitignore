@@ -10,6 +10,7 @@ venv/
 
 # Documentos locales (no se suben al repositorio)
 doc prueva/
+notas-codigo.md
 
 # Sistema
 Thumbs.db
