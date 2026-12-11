@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Credenciales y configuración local
+.env
+.env.*
+
+# Sistema
+Thumbs.db
+.DS_Store

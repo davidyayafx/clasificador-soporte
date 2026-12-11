@@ -1,0 +1,66 @@
+
+===== pag 1 =====
+ST&T   /   PRÁCTICA SENA
+Reto técnico con IA 1
+Clasificar solicitudes de soporte
+Prototipo local con IA. Tienes un día para entregarlo y la dedicación sugerida es de 3 a 4
+horas.
+Un equipo de soporte recibe mensajes en texto libre. Construye un programa pequeño que sugiera
+a qué área enviar cada solicitud y cuándo hace falta que una persona la revise.
+Entrada y salida
+Lee el archivo adjunto tickets.json. Es una lista de objetos con id y texto. Devuelve otra lista JSON
+con un resultado por ticket y conserva el orden. Puedes exponerlo como un script o un endpoint
+local, con el lenguaje que prefieras.
+{
+  "id": "T02",
+  "categoria": "facturacion",
+  "prioridad": "normal",
+  "revision": false,
+  "motivo": "El mensaje reporta una factura duplicada."
+}
+Reglas de clasificación
+Categoría. Usa acceso, facturacion, falla_tecnica u otro. Si el mensaje es claro y queda fuera de
+las primeras tres categorías, usa otro con revision en false.
+Prioridad. Usa alta cuando el mensaje indique que la operación está detenida y carece de
+alternativa. En los demás casos usa normal.
+Revisión humana. Si el texto es ambiguo, está vacío o solo trae espacios, o si el clasificador falla o
+devuelve una salida inválida, entrega otro, normal y revision en true. Sigue con el lote y resuelve
+el texto vacío antes de invocar al clasificador. En los demás casos, usa revision en false. Escribe
+siempre un motivo breve basado en el mensaje o en el fallo detectado.
+Validación. Comprueba que la salida que recibes tenga una categoría y prioridad permitidas, un
+indicador de revisión booleano y un motivo de texto con contenido. Usa el id de la entrada. El
+mismo código debe poder procesar mensajes nuevos.
+===== pag 2 =====
+ST&T   /   PRÁCTICA SENA
+Reto técnico con IA 2
+Uso de IA y entrega
+Elige cómo usar el modelo
+Modelo en vivo. Si tienes acceso a uno, puedes conectarlo. Deja también un modo local con
+respuestas de prueba para repetir la ejecución sin credenciales.
+Simulación local. Puedes usar un chat de IA durante el ejercicio y guardar al menos una respuesta
+real del chat ante un ticket ficticio. Conecta una simulación al mismo flujo de validación y
+documenta cómo reproduce una salida válida y una fallida. Puedes usar reglas simples o
+proporcionar una respuesta de prueba para un mensaje nuevo. Marca cuáles respuestas vienen del
+chat y cuáles preparaste para probar el código.
+En cualquiera de las dos opciones, conserva un intercambio breve que muestre qué le pediste a la
+IA, qué parte de su propuesta conservaste, ajustaste o descartaste y cómo comprobaste esa
+decisión.
+Pruebas mínimas
+Deja instrucciones para repetir cuatro casos, con su salida esperada. Pueden ser pruebas
+automatizadas o pasos manuales con entradas concretas.
+1. Una solicitud clara con categoría y prioridad esperadas.
+2. Una solicitud ambigua que quede en revisión.
+3. Texto vacío o con espacios resuelto antes del clasificador.
+4. Respuesta inválida o fallo del clasificador sin perder el resto del lote.
+Qué entregar
+Código en un repositorio accesible al equipo o en un ZIP, con los ejemplos necesarios para
+ejecutar la solución localmente.
+README breve con pasos para ejecutar, modo de IA elegido, pruebas, una decisión técnica con
+su razón y un pendiente o mejora que priorizarías.
+Registro breve de IA en el README o en un archivo aparte. Incluye el intercambio y la
+verificación. Usa datos ficticios y, si conectas un servicio, carga sus credenciales desde variables
+de entorno.
+Qué conversaremos después
+Te pediremos ejecutar el programa, explicar un fragmento de código, mostrar cómo verificaste una
+sugerencia de IA y pensar en voz alta sobre un cambio pequeño. Evaluaremos la ejecución, los
+casos límite, el código y las pruebas, el uso de IA y la explicación de tus decisiones.

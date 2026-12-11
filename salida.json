@@ -1,0 +1,44 @@
+[
+  {
+    "id": "T01",
+    "categoria": "acceso",
+    "prioridad": "normal",
+    "revision": false,
+    "motivo": "Se clasifica como acceso por la frase «iniciar sesion» del mensaje."
+  },
+  {
+    "id": "T02",
+    "categoria": "facturacion",
+    "prioridad": "normal",
+    "revision": false,
+    "motivo": "Se clasifica como facturacion por la frase «factura» del mensaje."
+  },
+  {
+    "id": "T03",
+    "categoria": "falla_tecnica",
+    "prioridad": "alta",
+    "revision": false,
+    "motivo": "Se clasifica como falla_tecnica: la operación está detenida («se cierra») y no hay alternativa."
+  },
+  {
+    "id": "T04",
+    "categoria": "otro",
+    "prioridad": "normal",
+    "revision": true,
+    "motivo": "El mensaje es ambiguo: no se identifica un área concreta."
+  },
+  {
+    "id": "T05",
+    "categoria": "otro",
+    "prioridad": "normal",
+    "revision": true,
+    "motivo": "El mensaje llegó vacío o solo con espacios."
+  },
+  {
+    "id": "T06",
+    "categoria": "otro",
+    "prioridad": "normal",
+    "revision": false,
+    "motivo": "Petición clara de mejora («agregar una opcion»), fuera de soporte."
+  }
+]
