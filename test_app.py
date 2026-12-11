@@ -10,7 +10,7 @@ class TestWeb(unittest.TestCase):
     def setUp(self):
         self.cliente = app.test_client()
 
-    # 1. La pagina del ticket individual carga.
+    # 1. GET /: responde 200 y muestra el formulario.
     def test_get_inicio_muestra_formulario(self):
         respuesta = self.cliente.get("/")
         html = respuesta.get_data(as_text=True)
@@ -19,7 +19,7 @@ class TestWeb(unittest.TestCase):
         self.assertIn("Clasificar ticket", html)
         self.assertIn('name="texto"', html)
 
-    # 2. Un ticket claro muestra su categoria y prioridad.
+    # 2. POST / con T03: categoría y prioridad esperadas.
     def test_post_ticket_claro(self):
         respuesta = self.cliente.post(
             "/",
@@ -37,7 +37,7 @@ class TestWeb(unittest.TestCase):
         self.assertIn("falla_tecnica", html)
         self.assertIn("alta", html)
 
-    # 3. Texto vacio: revisión humana.
+    # 3. POST / con texto vacío: revisión humana.
     def test_post_ticket_vacio(self):
         respuesta = self.cliente.post("/", data={"id": "V01", "texto": "   "})
         html = respuesta.get_data(as_text=True)
@@ -46,7 +46,7 @@ class TestWeb(unittest.TestCase):
         self.assertIn("normal", html)
         self.assertIn("requiere revisión humana", html)
 
-    # 4. La pagina del lote carga.
+    # 4. GET /lote: responde 200 y muestra la caja.
     def test_get_lote_muestra_caja(self):
         respuesta = self.cliente.get("/lote")
         html = respuesta.get_data(as_text=True)
@@ -55,7 +55,7 @@ class TestWeb(unittest.TestCase):
         self.assertIn('<textarea', html)
         self.assertIn('name="lote"', html)
 
-    # 5. Dos tickets salen en el mismo orden dentro de la tabla.
+    # 5. POST /lote con dos tickets: la tabla respeta el orden (se busca en tbody).
     def test_post_lote_conserva_el_orden(self):
         tickets = [
             {"id": "T01", "texto": "No puedo iniciar sesión."},
@@ -70,7 +70,7 @@ class TestWeb(unittest.TestCase):
         self.assertIn("T02", cuerpo_tabla)
         self.assertLess(cuerpo_tabla.find("T01"), cuerpo_tabla.find("T02"))
 
-    # 6. JSON invalido: mensaje y ninguna tabla.
+    # 6. POST /lote con JSON inválido: mensaje y ninguna tabla.
     def test_post_lote_json_invalido(self):
         respuesta = self.cliente.post("/lote", data={"lote": '[{"id": "T01", "texto": "hola"},]'})
         html = respuesta.get_data(as_text=True)
@@ -78,7 +78,7 @@ class TestWeb(unittest.TestCase):
         self.assertIn("no es un JSON válido", html)
         self.assertNotIn("<table>", html)
 
-    # 7. Elemento sin la llave texto: se rechaza todo el lote.
+    # 7. POST /lote sin "texto" en un elemento: se rechaza el lote completo.
     def test_post_lote_elemento_sin_texto(self):
         tickets = [{"id": "T01", "texto": "hola"}, {"id": "X2"}]
         respuesta = self.cliente.post("/lote", data={"lote": json.dumps(tickets)})
@@ -89,7 +89,7 @@ class TestWeb(unittest.TestCase):
         self.assertIn("Se rechaza todo el lote", html)
         self.assertNotIn("<table>", html)
 
-    # 8. El HTML del mensaje se escapa.
+    # 8. POST / con <script>: se escapa y no se ejecuta.
     def test_post_ticket_escapa_html(self):
         respuesta = self.cliente.post("/", data={"id": "X99", "texto": "<script>alert(1)</script>"})
         html = respuesta.get_data(as_text=True)

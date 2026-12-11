@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clasificador de soporte</title>
+  <!-- Estilos repetidos a propósito en lote.html: no hay herencia de plantillas. -->
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f2f4f8; color: #1f2933; }
@@ -34,6 +35,7 @@
       <p class="navegacion"><a href="/lote">Clasificar un lote</a></p>
     </header>
 
+    <!-- Formulario del ticket individual -->
     <section class="panel">
       <form method="post" action="/">
         <label for="id">ID del ticket</label>
@@ -47,6 +49,7 @@
       </form>
     </section>
 
+    <!-- Tarjeta con la respuesta: solo aparece después de enviar -->
     {% if resultado %}
     <section class="panel tarjeta">
       <h2>Resultado</h2>

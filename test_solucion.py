@@ -7,7 +7,7 @@ import solucion
 class TestClasificador(unittest.TestCase):
     """Las 4 pruebas minimas del reto, agrupadas por caso."""
 
-    # 1. Solicitud clara con categoria y prioridad esperadas.
+    # Caso claro con prioridad alta: operación detenida y sin alternativa.
     def test_clara_prioridad_alta(self):
         ticket = {
             "id": "T03",
@@ -21,6 +21,7 @@ class TestClasificador(unittest.TestCase):
         self.assertFalse(resultado["revision"])
         self.assertIn("se cierra", resultado["motivo"])
 
+    # Caso claro con prioridad normal: factura duplicada y la operación sigue.
     def test_clara_prioridad_normal(self):
         ticket = {
             "id": "T02",
@@ -33,7 +34,7 @@ class TestClasificador(unittest.TestCase):
         self.assertFalse(resultado["revision"])
         self.assertIn("factura", resultado["motivo"])
 
-    # 2. Solicitud ambigua: queda en revision humana.
+    # Caso ambiguo: no se reconoce un área concreta y va a revisión.
     def test_ambigua_queda_en_revision(self):
         ticket = {
             "id": "T04",
@@ -46,7 +47,7 @@ class TestClasificador(unittest.TestCase):
         self.assertTrue(resultado["revision"])
         self.assertIn("ambiguo", resultado["motivo"])
 
-    # 3. Texto vacio o con espacios: se resuelve antes del clasificador.
+    # Texto con espacios: se resuelve antes del clasificador (el mock lo demuestra).
     def test_texto_vacio_no_llega_al_clasificador(self):
         # Si el clasificador se llamara, normalize se ejecutaria y lanzaria este error.
         with mock.patch("solucion.unicodedata.normalize", side_effect=Exception("no debio clasificar")):
@@ -57,6 +58,7 @@ class TestClasificador(unittest.TestCase):
         self.assertTrue(resultado["revision"])
         self.assertIn("vacío", resultado["motivo"])
 
+    # Cadena vacía: el mismo respaldo que los espacios, sin llamar al clasificador.
     def test_texto_cadena_vacia(self):
         resultado = solucion.clasificar_ticket({"id": "T06", "texto": ""})
 
@@ -64,7 +66,7 @@ class TestClasificador(unittest.TestCase):
         self.assertEqual(resultado["prioridad"], "normal")
         self.assertTrue(resultado["revision"])
 
-    # 4. Respuesta invalida: validar la rechaza y la manda a revision.
+    # Salida inválida: categoría y prioridad inventadas, revision no booleana, motivo vacío.
     def test_respuesta_invalida_se_rechaza(self):
         respuesta_mala = {
             "categoria": "soporte",
@@ -80,6 +82,7 @@ class TestClasificador(unittest.TestCase):
         self.assertTrue(resultado["revision"])
         self.assertIn("Revisión humana", resultado["motivo"])
 
+    # Salida válida: el portero la deja pasar y conserva el id de entrada.
     def test_respuesta_valida_pasa_el_filtro(self):
         respuesta_buena = {
             "categoria": "acceso",
@@ -93,7 +96,7 @@ class TestClasificador(unittest.TestCase):
         self.assertEqual(resultado["categoria"], "acceso")
         self.assertFalse(resultado["revision"])
 
-    # 4b. Fallo del clasificador en un ticket: el lote sigue completo y en orden.
+    # Fallo del clasificador en un ticket: el lote sigue completo y en orden.
     def test_fallo_del_clasificador_no_pierde_el_lote(self):
         normalizar_original = solucion.unicodedata.normalize
 

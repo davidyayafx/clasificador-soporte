@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Clasificador de soporte - lote</title>
+  <!-- Estilos repetidos a propósito de index.html: no hay herencia de plantillas. -->
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f2f4f8; color: #1f2933; }
@@ -37,6 +38,7 @@
       <p class="navegacion"><a href="/">Volver al ticket individual</a></p>
     </header>
 
+    <!-- Formulario para pegar la lista JSON -->
     <section class="panel">
       <form method="post" action="/lote">
         <label for="lote">Lista de tickets en JSON</label>
@@ -47,12 +49,14 @@
       </form>
     </section>
 
+    <!-- Error del lote: se muestra sin clasificar nada -->
     {% if error %}
     <section class="panel error">
       {{ error }}
     </section>
     {% endif %}
 
+    <!-- Tabla de resultados, en el mismo orden del JSON -->
     {% if resultados %}
     <section class="panel tarjeta">
       <h2>Resultados</h2>

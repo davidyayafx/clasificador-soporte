@@ -1,7 +1,9 @@
+# Núcleo del reto: clasifica un ticket y valida la respuesta sin depender de Flask.
 import json
 import unicodedata
 
 
+# Listas cerradas y palabras clave: el "modelo" simulado es determinista y sin credenciales.
 CATEGORIAS = {"acceso", "facturacion", "falla_tecnica", "otro"}
 PRIORIDADES = {"alta", "normal"}
 
@@ -27,6 +29,8 @@ PALABRAS_SIN_ALTERNATIVA = ("no hay otra forma", "no hay otra manera",
                             "no tenemos otra", "no hay otra opcion")
 
 
+# El portero: existe porque el clasificador puede fallar o inventar datos.
+# Revisa categoría, prioridad, revision booleano y motivo con texto antes de dejar pasar la tarjeta.
 def validar(respuesta, id_ticket):
     """Revisa la salida del clasificador. Si algo no sirve, manda a revisión humana."""
     error = ""
@@ -60,6 +64,8 @@ def validar(respuesta, id_ticket):
     }
 
 
+# Cuatro pasos: vacío sin llamar al clasificador, reglas locales, ambigüedad a revisión
+# y validación; el try/except evita que un ticket tumbe el lote.
 def clasificar_ticket(ticket):
     """Resuelve un ticket completo: texto vacío, clasificación simulada y validación."""
     id_ticket = ticket.get("id", "SIN_ID")
@@ -135,6 +141,7 @@ def clasificar_ticket(ticket):
 
 def main():
     """Lee los tickets, procesa cada uno y guarda la lista de resultados."""
+    # Leer, procesar y escribir: el orden de entrada se conserva en la salida.
     with open("tickets.json", encoding="utf-8") as archivo:
         tickets = json.load(archivo)
 
