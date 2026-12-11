@@ -1,5 +1,7 @@
 # Clasificador de solicitudes de soporte
 
+**App en vivo:** https://clasificador-soporte.onrender.com
+
 Programa pequeño en Python que lee una lista de tickets (`id` y `texto`), sugiere a qué área
 mandar cada uno y marca cuáles necesitan revisión de una persona. Devuelve otra lista JSON
 en el mismo orden.
@@ -16,6 +18,7 @@ en el mismo orden.
 | `requirements.txt` | Dependencias que instala Render (Flask y gunicorn). |
 | `Procfile` | Línea de arranque que usa Render. |
 | `.python-version` | Versión de Python que debe usar Render. |
+| `registro-ia.md` | Resumen de tres intercambios reales con IA. |
 | `tickets.json` | Entrada de ejemplo (6 tickets). |
 | `salida.json` | Salida que genera el programa. |
 | `README.md` | Este documento. |
@@ -123,6 +126,8 @@ El proyecto ya tiene lo necesario para desplegarse: `requirements.txt` con las d
 `Procfile` con la orden de arranque y `.python-version` con la versión de Python. El despliegue
 se hace desde la página de Render; no hay que subir archivos a mano ni tocar este computador.
 
+Ya está desplegada y funcionando en https://clasificador-soporte.onrender.com.
+
 El archivo `.python-version` fija Python 3.12.10, la versión con la que se probó. Render lo lee
 solo y no hay que configurarlo en el panel; si no existiera, un servicio nuevo usaría 3.14.10.
 
@@ -201,18 +206,15 @@ Cómo lo verifiqué:
 Revisé que las claves y tipos coincidieran con las reglas del reto (categoria válida, prioridad válida, revision booleana y motivo con texto) y confirmé que al pasar un diccionario con ese formato por validar() en solucion.py se acepta correctamente.
 ```
 
-## Registro breve de IA
+## Registro de IA
 
-Tabla para completar con cada intercambio. Las filas están basadas en el trabajo real de este
-proyecto; los huecos se llenan al momento de entregar.
+El detalle de tres intercambios reales de esta conversación (qué pedí, qué propuso la IA, qué
+conservé, qué ajusté o descarté y cómo lo verifiqué) está en
+[`registro-ia.md`](registro-ia.md).
 
-| # | Qué pedí | Qué conservé | Qué ajusté | Qué descarté | Cómo lo verifiqué |
-|---|---|---|---|---|---|
-| 1 | Un plan simple para el reto, sin arquitectura complicada | El plan de 3 funciones y el orden: texto vacío, clasificar, validar | Nada en esta etapa | Clases y patrones de diseño | Comparé el plan con las reglas del reto |
-| 2 | El código con solo 3 funciones | `validar()`, `clasificar_ticket()` y `main()` | La lista de palabras clave | Un cuarto módulo o clase para el clasificador | Ejecuté `python solucion.py` y revisé los 6 resultados |
-| 3 | Que el `motivo` citara la palabra clave | La idea de mostrar la frase encontrada | El `if any(...)` por `next(...)` para tener el valor | Un recorte del texto original | Volví a ejecutar y comparé `salida.json` |
-| 4 | Las 4 pruebas mínimas con `unittest` | Un archivo aparte con `unittest` | Agregué variantes (texto vacío y respuesta válida) | Dependencias externas como `pytest` | `python -m unittest -v test_solucion.py` → 8 pruebas OK |
-| 5 | Respuesta real de un chat ante un ticket ficticio (F01) | Categoría facturacion, prioridad normal y revision: false | Resumí el motivo para que sea corto y del mismo estilo del código | Depender directo de la respuesta del chat sin pasar por validar() | Revisé campos y tipos según el reto y comprobé que validar() lo acepta |
+En resumen: la IA ayudó a planear la capa web, a implementar la página del lote y a escribir
+las pruebas. Las propuestas se revisaron ejecutando el código: las 16 pruebas pasan y la app
+desplegada responde en la URL pública.
 
 ## Decisión técnica
 
