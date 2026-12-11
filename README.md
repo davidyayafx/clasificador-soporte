@@ -10,14 +10,20 @@ en el mismo orden.
 |---|---|
 | `solucion.py` | El programa: valida, clasifica y arma la salida. |
 | `test_solucion.py` | Las pruebas mínimas del reto con `unittest`. |
+| `app.py` | La web con Flask: rutas `/` y `/lote`. |
+| `templates/` | Las dos páginas HTML (`index.html` y `lote.html`). |
+| `test_app.py` | Pruebas de las páginas con el cliente de Flask. |
+| `requirements.txt` | Dependencias que instala Render (Flask y gunicorn). |
+| `Procfile` | Línea de arranque que usa Render. |
 | `tickets.json` | Entrada de ejemplo (6 tickets). |
 | `salida.json` | Salida que genera el programa. |
 | `README.md` | Este documento. |
 
 ## Requisitos
 
-- Python 3.8 o superior (probado con Python 3.12.10).
-- No hay que instalar nada: solo se usa la librería estándar.
+- Python 3.10 o superior (probado con Python 3.12.10).
+- El clasificador y sus pruebas usan solo la librería estándar.
+- La versión web necesita Flask y gunicorn: `pip install -r requirements.txt`.
 - No se necesitan credenciales ni conexión a internet.
 
 ## Cómo ejecutar
@@ -101,6 +107,37 @@ Qué cubre cada prueba:
 Para ver cómo se comporta una prueba cuando falla, cambia un valor esperado en
 `test_solucion.py` (por ejemplo `"alta"` por `"normal"`) y vuelve a correr el comando: aparece
 un `AssertionError` con lo esperado y lo obtenido. Después se devuelve el cambio.
+
+## Cómo desplegar en Render
+
+El proyecto ya tiene lo necesario para desplegarse: `requirements.txt` con las dependencias y
+`Procfile` con la orden de arranque. El despliegue se hace desde la página de Render; no hay
+que subir archivos a mano ni tocar este computador.
+
+Antes de desplegar, la app se puede probar en local con `pip install -r requirements.txt` y
+`python app.py` (gunicorn no funciona en Windows; en Render sí, porque el servidor es Linux).
+
+1. **Crear cuenta.** Entra a https://render.com y regístrate con tu cuenta de GitHub. No hace
+   falta tarjeta para el plan gratis.
+2. **Conectar el repositorio.** En el panel de Render, *New > Web Service*, elige *Build and
+   deploy from a Git repository* y autoriza a Render para ver tus repositorios. Selecciona
+   `clasificador-soporte` y la rama `main`.
+3. **Build command:** `pip install -r requirements.txt`. Ahí Render instala Flask y gunicorn.
+4. **Start command:** `gunicorn app:app`. Es la misma línea que está en el `Procfile`. Si
+   Render ya la toma del archivo, no hay que escribir nada.
+5. **Variables de entorno:** ninguna por ahora. La app no usa claves ni base de datos, así que
+   ese apartado se deja vacío.
+6. **Cómo saber si funcionó.** Cuando el primer build termine, Render muestra una URL parecida
+   a `https://clasificador-soporte.onrender.com`. Ábrela, envía un ticket y prueba también
+   `/lote`. Si las dos páginas cargan y clasifican, el despliegue quedó bien. Desde ese momento,
+   cada `git push` a `main` vuelve a desplegar automáticamente.
+7. **Si la página tarda en abrir.** En el plan gratis, el servicio se duerme después de 15
+   minutos sin visitas y tarda alrededor de un minuto en despertar. Mientras arranca, Render
+   muestra una página de carga: espera y recarga, no está roto. Si en cambio ves un error de
+   build, revisa el log en Render y confirma que el Start Command sea `gunicorn app:app`.
+
+`debug=True` solo se activa cuando corres `python app.py` en tu computador; gunicorn no lo usa.
+No hay `host="0.0.0.0"` ni credenciales en el código.
 
 ## Modo de IA elegido
 
